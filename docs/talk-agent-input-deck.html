@@ -1,0 +1,283 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>给 Agent 换一种输入方式 · MicClicker</title>
+  <style>
+    :root{--paper:#F6F2EA;--ink:#1B1F24;--muted:#666B73;--blue:#1F5EFF;--blue-pale:#E8EFFF;--purple:#7047EB;--purple-pale:#EFEAFF;--green:#18794E;--green-pale:#E8F3ED;--amber:#A15C00;--amber-pale:#FFF4DA;--line:#C9C5BC;--gray:#E5E3DE;--mono:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,"Liberation Mono",monospace;--sans:"PingFang SC","Microsoft YaHei","Noto Sans CJK SC",Arial,sans-serif}
+    *{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#181A1E;color:var(--ink);font-family:var(--sans)}button{font:inherit}.viewport{position:fixed;inset:0;display:grid;place-items:center}.deck{position:relative;width:1600px;height:900px;transform-origin:center;background:var(--paper);box-shadow:0 18px 60px #0008}.slide{display:none;position:absolute;inset:0;width:1600px;height:900px;padding:52px 72px 48px;background:var(--paper);overflow:hidden}.slide.active{display:block}.grid-lines{position:absolute;inset:0 72px;pointer-events:none;background:repeating-linear-gradient(90deg,transparent 0,transparent 103px,rgba(27,31,36,.035) 103px,rgba(27,31,36,.035) 104px,transparent 104px,transparent 122px)}header{position:relative;z-index:2;height:190px;border-top:3px solid var(--ink);padding-top:18px}.eyebrow{display:flex;justify-content:space-between;align-items:center;font:700 17px/1 var(--mono);letter-spacing:.08em;color:var(--muted)}.eyebrow i{font-style:normal}h1{max-width:1220px;margin:22px 0 8px;font-size:49px;line-height:1.12;letter-spacing:-.035em;font-weight:760}.thesis{margin:0;font:600 23px/1.4 var(--mono);color:var(--blue)}.badges{position:absolute;right:0;top:48px;display:flex;gap:8px;max-width:320px;flex-wrap:wrap;justify-content:flex-end}.badge{padding:7px 10px;border:1px solid currentColor;font:700 14px/1 var(--mono);background:var(--paper)}.badge.verified{color:var(--green);background:var(--green-pale)}.badge.pending{color:var(--amber);border-style:dashed;background:var(--amber-pale)}.badge.implemented{color:var(--blue);background:var(--blue-pale)}.badge.choice{color:var(--purple);background:var(--purple-pale)}.slide-content{position:relative;z-index:1;height:630px;display:grid;grid-template-columns:390px 1fr;gap:48px;padding-top:16px}.visual-first .slide-content{grid-template-columns:300px 1fr;gap:35px}.cover .slide-content{grid-template-columns:660px 1fr}.points{padding-top:24px}.points ul{list-style:none;padding:0;margin:0;border-top:1px solid var(--line)}.points li{position:relative;padding:18px 8px 18px 28px;border-bottom:1px solid var(--line);font-size:21px;line-height:1.42}.points li:before{content:"";position:absolute;left:2px;top:28px;width:9px;height:9px;background:var(--blue)}.visual{min-width:0;display:flex;flex-direction:column;justify-content:center}.page-no{position:absolute;right:72px;bottom:34px;font:700 21px/1 var(--mono);color:var(--muted)}.boundary{margin-top:22px;padding-top:13px;border-top:2px solid var(--ink);font:700 17px/1.35 var(--mono);color:var(--muted)}.boundary.strong{color:var(--ink);font-size:20px}.pending{color:var(--amber);border:2px dashed var(--amber);background:var(--amber-pale);padding:12px}.pending-inline{display:inline-block;color:var(--amber);border:1px dashed var(--amber);padding:5px 8px;background:var(--amber-pale)}.ok{color:var(--green);font-weight:800}.node{display:flex;align-items:center;justify-content:center;min-height:90px;padding:15px;border:2px solid var(--ink);background:var(--paper);text-align:center;font-size:19px;font-weight:750;white-space:pre-line}.node.project,.project .node{border-color:var(--blue);background:var(--blue-pale)}.node.software,.software .node{border-color:#7B7E83;background:var(--gray)}.node.bridge,.bridge .node{border-color:var(--purple);background:var(--purple-pale)}.flow{display:flex;align-items:center;gap:10px}.flow .node{flex:1}.flow.compact .node{font-size:15px;min-height:75px;padding:8px}.arrow{position:relative;flex:0 0 42px;height:2px;background:var(--ink)}.arrow:after{content:"";position:absolute;right:-2px;top:-5px;border-left:10px solid var(--ink);border-top:6px solid transparent;border-bottom:6px solid transparent}.dual{display:grid;gap:50px}.lane{display:block;margin-bottom:12px;font:700 16px var(--mono);color:var(--muted)}.fork{display:flex;gap:10px;justify-content:flex-end;margin-top:10px}.fork span{border:1px solid var(--line);padding:7px 14px}.fork em{font-style:normal;color:var(--muted);padding:7px}.hardware-svg{width:100%;height:100%;max-height:500px}.hw{fill:var(--blue-pale);stroke:var(--blue);stroke-width:4}.screen{fill:#DADDE2;stroke:var(--ink);stroke-width:3}.mic{fill:var(--blue)}.key{fill:var(--paper);stroke:var(--blue);stroke-width:3}.receiver{fill:var(--blue-pale)}.usb{fill:#DADDE2;stroke:var(--ink);stroke-width:3}.leader,.wire,.radio{fill:none;stroke:var(--ink);stroke-width:3}.radio{stroke:var(--blue);stroke-dasharray:7 7}.svg-label{font:700 19px var(--sans);fill:var(--ink)}.svg-small{font:600 16px var(--sans);fill:var(--muted)}.svg-tiny{font:600 14px var(--sans);fill:var(--amber)}.hardware-map,.device-callouts{height:500px;display:grid;grid-template-columns:58% 42%;align-items:center}.rewrite,.callouts{display:flex;flex-direction:column;gap:15px}.rewrite b{font:800 21px var(--mono);margin-bottom:6px}.rewrite span,.callouts span{padding:17px;border-left:5px solid var(--blue);background:var(--blue-pale);font-size:20px}.rewrite small{margin-top:24px;padding:14px;background:var(--gray);font-size:16px}.callouts .pending{border-left:2px dashed var(--amber)}
+    .cover header{height:320px}.cover h1{font-size:76px;max-width:760px;margin-top:58px}.cover .thesis{font-size:28px}.cover .slide-content{height:570px}.cover .points{padding-top:0}.cover .points li{font-size:23px}.slide-2 h1{font-size:46px;line-height:1.35}.cover-mark{position:relative;height:520px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px}.cover-mark .hardware-svg{height:390px;max-height:390px;flex:0 0 390px}.cover-line{display:none}.input-mini{position:static;width:max-content;max-width:100%;border:1px solid var(--line);padding:10px 16px;font:700 16px var(--mono);background:var(--paper)}.cursor{display:inline-block;height:24px;border-left:3px solid var(--blue);margin-left:12px;vertical-align:middle}.demo{display:grid;grid-template-columns:1fr 250px;gap:24px;height:520px}.demo-stage{border:2px solid var(--ink);display:flex;flex-direction:column;background:#EEECE7}.demo-top{height:55px;border-bottom:1px solid var(--ink);display:flex;justify-content:space-between;align-items:center;padding:0 20px;font:700 16px var(--mono)}.live-dot{color:var(--green)}.live-dot:before{content:"";display:inline-block;width:9px;height:9px;background:var(--green);border-radius:50%;margin-right:8px}.demo-canvas{flex:1;margin:24px;background:var(--paper);border:1px solid var(--line);padding:25px}.demo-app,.demo-asr{font:700 15px var(--mono);color:var(--muted)}.demo-canvas p{font-size:24px;line-height:1.5}.edit-line{width:72%;border-top:3px solid var(--blue);margin:25px 0}.demo-asr{color:var(--blue)}.fallback{padding:12px 20px;border-top:1px solid var(--line);font-size:15px;color:var(--muted)}.state-rail{display:grid;gap:12px}.demo-state{border-left:5px solid var(--blue);padding:15px;background:var(--blue-pale);display:flex;gap:14px;align-items:center}.demo-state b{font:700 15px var(--mono);color:var(--blue)}.demo-state span{font-size:17px;font-weight:700}.scenario-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}.scenario{min-height:380px;border-top:5px solid #777;padding:25px;background:var(--gray)}.scenario.project{border-color:var(--blue);background:var(--blue-pale)}.distance{height:200px;display:grid;place-items:center;border-bottom:2px solid var(--ink);font-size:22px;font-weight:800}.distance:before{content:"";width:150px;border-top:3px dotted var(--muted)}.distance.cable:before{border-top-style:solid}.distance.wireless:before{border-color:var(--blue);border-top-style:dashed}.scenario p{text-align:center}.scenario .pending{font-size:17px}.precondition{text-align:center;border:1px solid var(--ink);padding:14px;font:700 18px var(--mono)}.split-resp{display:grid;grid-template-columns:1fr 160px 1fr;gap:20px;align-items:center;margin-top:45px}.respons{min-height:310px;border:3px solid;padding:28px;display:flex;flex-direction:column;gap:22px}.respons b{font:800 26px var(--mono);margin-bottom:10px}.respons span{font-size:21px}.respons.project{border-color:var(--blue);background:var(--blue-pale)}.respons.software{border-color:#777;background:var(--gray)}.two-arrows{display:flex;flex-direction:column;gap:70px;font:800 18px var(--mono);color:var(--blue)}.broken-flow{display:grid;grid-template-columns:1.2fr .85fr .85fr 1.2fr;gap:22px;align-items:center}.gap{min-height:115px;display:grid;place-items:center;border:3px dashed var(--amber);background:var(--amber-pale);font-size:19px;font-weight:800}
+    .arch-svg{width:100%;height:520px}.box{stroke-width:3}.box.project{fill:var(--blue-pale);stroke:var(--blue)}.box.bridge{fill:var(--purple-pale);stroke:var(--purple)}.box.software{fill:var(--gray);stroke:#777}.box-title{font:800 20px var(--sans);fill:var(--ink)}.box-title.small{font-size:17px}.box-sub{font:600 15px var(--sans);fill:var(--muted)}.box-tag{font:700 14px var(--mono);fill:var(--blue)}.path{fill:none;stroke:var(--ink);stroke-width:3}.arrowhead{fill:var(--ink)}.path-label,.lane-label{font:800 16px var(--mono);fill:var(--ink)}.path-note{font:700 13px var(--sans);fill:var(--amber)}.verified-pill{fill:var(--green-pale);stroke:var(--green);stroke-width:2}.verified-text{font:800 15px var(--sans);fill:var(--green)}.sequence,.contribute{display:grid;grid-template-columns:repeat(5,1fr);gap:10px}.seq,.contrib{min-height:260px;border-top:5px solid var(--blue);background:var(--blue-pale);padding:24px 18px;display:flex;flex-direction:column;gap:65px}.seq b,.contrib b{font:800 18px var(--mono);color:var(--blue)}.seq span,.contrib span{font-size:20px;font-weight:750}.contribute{grid-template-columns:repeat(4,1fr)}.contrib{min-height:320px}.dependency-stack{width:760px;margin:auto;display:flex;flex-direction:column-reverse}.dependency-stack>div{height:88px;display:grid;place-items:center;border:2px solid var(--ink);font-size:22px;font-weight:800;margin-top:-2px}.base{background:var(--gray)}.dep{background:var(--purple-pale);border-color:var(--purple)!important}.compat .flow{margin-bottom:38px}.reject{margin:0 auto 25px;width:330px;text-align:center;border:3px dashed var(--amber);background:var(--amber-pale);padding:18px;color:var(--amber);font-weight:800}.case{text-align:center;color:var(--green);font:800 17px var(--mono)}.migration{display:grid;grid-template-columns:1fr 220px 1fr;gap:20px;align-items:center}.desktop-load,.firmware-load{min-height:350px;padding:30px;display:flex;flex-direction:column;gap:25px}.desktop-load{border:3px solid var(--purple);background:var(--purple-pale)}.firmware-load{border:3px solid var(--blue);background:var(--blue-pale)}.desktop-load b,.firmware-load b{font:800 25px var(--mono);margin-bottom:15px}.desktop-load span,.firmware-load span{font-size:21px}.move-arrow{text-align:center;font:800 20px var(--mono);color:var(--blue)}.upper-stays{text-align:center;margin-top:18px;padding:12px;background:var(--gray);font-weight:800}.composite{display:grid;grid-template-columns:360px 1fr;gap:40px;align-items:center}.usb-body{height:350px;border:4px solid var(--blue);background:var(--blue-pale);display:grid;place-items:center;align-content:center;gap:25px}.usb-body b{font:800 32px var(--mono)}.usb-body span{font-size:22px}.interfaces{display:grid;grid-template-columns:1fr 1fr;gap:20px}.interfaces>div{min-height:150px;border:3px solid var(--blue);background:var(--blue-pale);padding:24px;display:flex;flex-direction:column;gap:18px}.interfaces b{font:800 26px var(--mono);color:var(--blue)}.interfaces span{font-size:20px}.interfaces .config{grid-column:1/-1;border-color:#777;background:var(--gray);min-height:110px}.verified-banner{grid-column:1/-1;text-align:center;color:var(--green);font:800 18px var(--mono)}.audio-lanes{display:grid;grid-template-columns:1fr 105px 1.2fr 1.3fr;gap:15px;align-items:center}.zone{min-height:330px;padding:22px;border:3px solid;font:800 17px var(--mono)}.zone.project{border-color:var(--blue);background:var(--blue-pale)}.zone.software{border-color:#777;background:var(--gray)}.zone .flow{flex-direction:column;margin-top:25px}.zone .arrow{width:2px;height:26px;flex-basis:26px}.zone .arrow:after{top:auto;bottom:-2px;right:-5px;border-left:6px solid transparent;border-right:6px solid transparent;border-top:10px solid var(--ink);border-bottom:0}.zone .node{width:100%;min-height:50px;font-size:15px}.wireless-link{font:800 15px var(--mono);color:var(--blue)}.buffer{display:flex;gap:5px;margin:12px auto;width:max-content}.buffer i{width:17px;height:22px;background:var(--blue)}.config-branch{margin-top:45px;border:2px dashed #777;background:var(--gray);padding:20px;display:flex;align-items:center;justify-content:center;gap:25px}.config-branch span,.config-branch b{font-size:19px}.config-branch em{font-style:normal;color:var(--muted)}
+    .matrix{border-top:3px solid var(--ink)}.mrow{display:grid;grid-template-columns:.85fr 1.3fr 1.3fr;border-bottom:1px solid var(--line)}.mrow>div{padding:12px 15px;font-size:16px;line-height:1.3;border-right:1px solid var(--line)}.mrow>div:last-child{border-right:0}.mrow.head{background:var(--ink);color:var(--paper);font-weight:800}.slide-22 .mrow{grid-template-columns:1.7fr 1fr 1fr 1fr}.slide-22 .mrow>div{font-size:14px;padding:9px}.v1{color:var(--purple);font-weight:750}.v2{color:var(--blue);font-weight:750}.footer-note{margin-top:18px;text-align:center;font-weight:800}.status-row{display:grid;grid-template-columns:repeat(4,1fr);gap:15px}.status-row>div{border:2px solid #777;background:var(--gray);padding:20px;text-align:center}.status-row b{display:block;font:800 48px var(--mono);color:var(--muted)}.status-row span{font-size:19px;font-weight:750}.status-next>p{text-align:center;color:var(--amber);font-weight:800}.power-path{margin-top:50px;display:grid;grid-template-columns:1fr 120px;gap:25px;align-items:center}.empty-data{border:3px dashed var(--amber);background:var(--amber-pale);padding:30px;text-align:center;color:var(--amber);font-weight:800}.experiment{display:grid;grid-template-columns:1fr 1.35fr 1fr;gap:24px}.conditions,.observe{border:2px solid var(--ink);padding:25px;display:flex;flex-direction:column;gap:22px}.conditions b,.observe b{font:800 22px var(--mono)}.conditions span,.observe span{font-size:19px}.compare{display:grid;gap:14px}.compare div{display:grid;place-items:center;border:2px solid #777;background:var(--gray);font-size:20px;font-weight:800}.compare .project{border-color:var(--blue);background:var(--blue-pale)}.reusable{display:grid;grid-template-columns:1fr 180px 1.2fr;gap:25px;align-items:center}.entry{min-height:330px;border:3px solid var(--blue);background:var(--blue-pale);padding:35px;display:flex;flex-direction:column;gap:30px}.entry b{font:800 26px var(--mono)}.entry span{font-size:23px}.swap{text-align:center;font:800 18px var(--mono);color:var(--blue)}.apps{display:grid;grid-template-columns:1fr 1fr;gap:15px}.apps span{min-height:130px;display:grid;place-items:center;background:var(--gray);border:2px solid #777;font-size:21px;font-weight:800}.final-loop{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}.final-step{min-height:300px;border-top:6px solid var(--blue);background:var(--blue-pale);padding:32px;display:flex;flex-direction:column;gap:95px}.final-step b{font:800 20px var(--mono);color:var(--blue)}.final-step span{font-size:25px;font-weight:800}.final-invite{grid-column:1/-1;text-align:center;font:800 24px var(--mono);padding:25px;border:2px solid var(--ink)}.qa{display:grid;grid-template-columns:340px 1fr;gap:60px;align-items:center}.qmark{font:900 100px var(--mono);color:var(--blue);border-right:5px solid var(--blue);height:350px;display:flex;align-items:center}.qa-topics{display:grid;grid-template-columns:1fr 1fr;gap:18px}.qa-topics span{min-height:130px;border:2px solid var(--ink);display:grid;place-items:center;padding:20px;text-align:center;font-size:20px;font-weight:800}.qa-boundary{grid-column:1/-1;text-align:center;font-weight:800}.anim{opacity:1;transform:none}.slide.active.play .anim{animation:reveal .5s both;animation-delay:calc(var(--d,0)*.16s)}@keyframes reveal{from{opacity:.18;transform:translateY(10px)}to{opacity:1;transform:none}}.controls{position:fixed;left:18px;bottom:16px;z-index:20;display:flex;gap:7px;align-items:center;color:#fff}.controls button{border:1px solid #ffffff55;background:#222A;color:#fff;padding:8px 11px;cursor:pointer}.controls button:focus-visible{outline:3px solid #8FB1FF;outline-offset:2px}.counter{font:700 13px var(--mono);padding:8px}.notes-panel{display:none;position:fixed;z-index:30;right:18px;bottom:18px;width:min(620px,calc(100vw - 36px));max-height:46vh;overflow:auto;background:#171A20F2;color:#F7F3EA;border:1px solid #ffffff55;padding:18px 22px}.notes-panel.open{display:block}.notes-panel h2{margin:0 0 10px;font:800 16px var(--mono);color:#93B2FF}.notes-panel .duration{color:#A9E4C7;font:700 14px var(--mono);margin-bottom:12px}.notes-panel p{font-size:16px;line-height:1.55;margin:8px 0}.notes-panel .hint{color:#FFD18D;border-top:1px solid #ffffff33;padding-top:10px}.help{position:fixed;right:18px;top:14px;z-index:20;color:#fff9;font:600 12px var(--mono)}
+    .slide-content{height:610px}.cover header{height:330px}.cover h1{font-size:70px;max-width:780px;margin-top:48px}.cover .slide-content{height:470px}.cover-mark{height:470px}.cover-mark .hardware-svg{height:370px;max-height:370px;flex-basis:370px}.input-mini{font-size:15px;padding:9px 14px}
+    .product-render{width:100%;height:100%;max-height:500px;overflow:visible}.product-body{fill:var(--blue-pale);stroke:var(--blue);stroke-width:4}.product-inner{fill:none;stroke:var(--blue);stroke-width:1.6;opacity:.28}.product-screen{fill:#DADDE2;stroke:var(--ink);stroke-width:3}.product-screen-line{stroke:#858B94;stroke-width:3;stroke-linecap:round}.product-key{fill:var(--paper);stroke:var(--blue);stroke-width:3}.product-mic{fill:var(--blue)}.product-grille{fill:none;stroke:var(--blue);stroke-width:3;stroke-linecap:round}.product-label{font:700 19px var(--sans);fill:var(--ink)}.product-small{font:600 16px var(--sans);fill:var(--muted)}.product-note{font:600 14px var(--sans);fill:var(--amber)}.product-leader{fill:none;stroke:var(--ink);stroke-width:3}.product-dot{fill:var(--blue)}.product-render g[transform="translate(378 420)"]{display:none}.cover-mark .product-render{height:390px;max-height:390px;flex:0 0 390px}.device-callout-layout{height:500px;width:100%}.device-callout-layout .product-render{height:500px;max-height:500px}
+    .next-evidence{display:flex;justify-content:space-between;gap:20px;padding:15px 18px;border:1px solid var(--line);font:700 16px/1.4 var(--mono);background:#fff6}.next-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:24px}.next-card{min-height:310px;padding:22px 20px;border-top:4px solid var(--blue);background:var(--blue-pale)}.next-card:nth-child(2){border-color:var(--purple);background:var(--purple-pale)}.next-card:nth-child(3){border-color:var(--amber);background:var(--amber-pale)}.next-card b{display:block;margin-bottom:18px;font-size:25px}.next-card span{display:block;margin:12px 0;font-size:18px;line-height:1.45}.next-card small{display:block;margin-top:20px;padding-top:14px;border-top:1px solid #1b1f2433;color:var(--muted);font:700 15px/1.5 var(--mono)}
+    @media (prefers-reduced-motion:reduce){.slide.active.play .anim{animation:none!important}.anim{opacity:1!important;transform:none!important}}
+    @media print{@page{size:16.667in 9.375in;margin:0}html,body{width:auto;height:auto;overflow:visible;background:#fff}.viewport{position:static;display:block}.deck{width:1600px!important;height:auto!important;transform:none!important;box-shadow:none}.slide{position:relative!important;display:block!important;width:1600px!important;height:900px!important;page-break-after:always;break-after:page;overflow:hidden;-webkit-print-color-adjust:exact;print-color-adjust:exact}.slide:last-child{page-break-after:auto}.controls,.notes-panel,.help{display:none!important}}
+  </style>
+</head>
+<body>
+<main class="viewport" aria-live="polite"><div class="deck" id="deck"></div></main>
+<div class="help" aria-hidden="true">← → / Space · F 全屏 · N 备注 · P 打印 · R 重播</div>
+<nav class="controls" aria-label="幻灯片导航"><button id="prev" aria-label="上一页">←</button><span class="counter" id="counter">01 / 12</span><button id="next" aria-label="下一页">→</button></nav>
+<aside class="notes-panel" id="notes" aria-label="演讲者备注"><h2 id="notesTitle"></h2><div class="duration" id="notesDuration"></div><p id="notesScript"></p><p class="hint" id="notesHints"></p></aside>
+<script>
+const pages = [
+  {
+    chapter: "开场与最终效果",
+    title: "给 Agent 换一种输入方式",
+    core: "为 Agent 输入增加无线物理入口。",
+    duration: "0:15",
+    points: [
+      "给语音输入和文字工作流增加一个无线物理入口",
+      "OpenLess + DSH desktop 示例",
+      "25 分钟分享 · 5 分钟 Q&A"
+    ],
+    tags: [
+      "设计取舍"
+    ],
+    notes: "大家好，今天我想分享的不是怎样再做一个语音识别软件，也不是怎样再做一个 Agent 应用，而是一个更靠前的问题：我们怎样把一段自然的需求，交给 Agent。\n我做了一个无线手持输入设备，把拾音、开停和确认放到手里。接下来先用真实软件演示一次，再回过头讲它为什么做成现在这样。",
+    hint: "封面只停留约 15 秒，不介绍目录，直接进入真实演示。"
+  },
+  {
+    chapter: "开场与最终效果",
+    title: "现场演示：把一段自然口语交给 Agent",
+    core: "真实设备 + OpenLess + DSH desktop。",
+    duration: "1:45",
+    points: [
+      "UP / DOWN：开始、停止录音",
+      "观察文字进入输入框，仍可编辑",
+      "OK：提交当前文字"
+    ],
+    tags: [
+      "现场演示"
+    ],
+    notes: "我先不讲实现，直接看一次完整输入。\n现在系统默认输入已经选择 MicClicker，光标在 DSH desktop 的输入框里，OpenLess 已开启文字整理。我故意用比较随意的口语，补充约束，也会中途改口。\n【按 UP 或 DOWN 开始录音，自然口述】\n嗯，帮我改一下这个项目列表页，加一个关键词搜索，就搜项目名称。\n然后下面……不是下面，在搜索框旁边再加一个状态筛选，全部、进行中、已完成。\n两个条件要一起生效，没有结果的时候显示一个空状态。\n哦对了，先不要改后端接口，就用现在前端已有的数据，样式尽量跟现在的页面保持一致。\n那个……搜索不用做防抖，不，还是做一个简单的防抖吧，别改得太复杂。\n【按 UP 或 DOWN 停止录音，指向整理后的文字】\n可以看到，刚才的语气词、重复和改口，被软件整理成了一段更清晰的需求。这里文字仍然可以继续编辑，并不是设备一停就必须交给 Agent。\n【确认文字无误，按 OK】\nOK 默认相当于 Enter，在这个输入框里就是提交。演示到这里为止，我们不等待，也不评价 Agent 后面的执行结果。",
+    hint: "使用真实 MicClicker、OpenLess 和 DSH desktop。现场失败时直接播放同流程录屏，不现场排障；PPT 不展示模拟软件界面。"
+  },
+  {
+    chapter: "语音软件如何使用硬件",
+    title: "刚才的演示，其实是两条输入链路",
+    core: "音频交给语音软件，按键负责开停与确认。",
+    duration: "2:00",
+    points: [
+      "麦克风音频 → ASR → 可选整理 → 当前输入框",
+      "UP / DOWN 触发语音软件的全局热键",
+      "OK 默认向当前焦点发送 Enter",
+      "发送还是换行，由目标软件决定"
+    ],
+    tags: [
+      "设计取舍"
+    ],
+    notes: "刚才看起来只是一次说话和一次提交，实际上有两条链路同时工作。\n第一条是音频链路。MicClicker 向电脑提供麦克风音频，OpenLess 按自己的麦克风设置采集声音。ASR，也就是自动语音识别，把声音变成文字；之后可选的 AI 润色或结构化，再把口语整理成更容易阅读的需求；最后由软件把文字插入当前光标所在的输入框。识别、整理和插入分别做到什么程度，取决于所选软件，不是 MicClicker 自己在设备上完成的。\n第二条是按键链路。UP 和 DOWN 触发语音输入软件已有的全局热键，用来开始或结束录音；OK 默认发送 Enter。Enter 是发送还是换行，由当前焦点应用决定，所以演示选择的是按 Enter 发送的输入框。\n这里的边界很重要：MicClicker 提供通用的音频和按键，不绑定 OpenLess。Typeless、微信输入法等软件，可以根据自己的输入设备与控制方式接入；文字也可以进入 Word、Markdown 编辑器，而不只是 DSH desktop。",
+    hint: "先讲音频链路，再讲按键链路。ASR、全局热键和 Enter 行为只在这里集中解释一次。"
+  },
+  {
+    chapter: "问题与目标",
+    title: "软件已经能听写，为什么还需要手持入口？",
+    core: "把近嘴拾音、开停和确认收进同一个动作闭环。",
+    duration: "2:00",
+    points: [
+      "电脑麦离嘴较远，有线手持麦又受线缆限制",
+      "设备拿在手里，开停与确认不应再回到键盘",
+      "手持端负责拾音与控制，软件负责识别与插入",
+      "近嘴拾音能否改善识别，仍需同环境基线验证"
+    ],
+    tags: [
+      "设计取舍",
+      "待验证"
+    ],
+    notes: "既然语音输入软件已经能听写，为什么还要多做一套硬件？\n第一个原因是拾音位置。在不额外佩戴耳麦的常见场景里，电脑麦克风通常离嘴比较远，更容易混入环境声。有线手持麦可以靠近嘴，却又限制拿取和移动。无线手持形态试图改善的是这个物理条件。注意，我没有因此直接宣称识别率一定提高，这仍然需要同环境的对比实验。\n第二个原因是控制动作。如果设备已经拿在手里，开麦、停麦和确认却还要回到键盘，用户就要在手持设备和键盘之间来回切换。语音软件的全局热键虽然存在，但拾音和控制仍然分散在两个地方。\n所以项目目标不是替代软件，而是在输入设备已经选好、目标输入框已经聚焦的前提下，用一台手持设备完成近嘴拾音、开停和确认。ASR、文字整理和文字插入继续交给电脑软件。它控制的是当前焦点，不是任意后台应用。",
+    hint: "从“为什么需要”自然收束到职责分工，不展开识别算法或识别率数字。"
+  },
+  {
+    chapter: "认识手持硬件",
+    title: "AI Passport 已具备手持输入的硬件条件",
+    core: "可重写固件，把麦克风、按键和无线能力组织成输入设备。",
+    duration: "3:00",
+    points: [
+      "ESP32-C3：采集、按键和通信逻辑可自行实现",
+      "麦克风、UP / DOWN / OK、电池支持无线手持",
+      "屏幕具备状态显示能力，当前固件尚未实现",
+      "BLE / Wi-Fi 只是基础，仍需协议与接收端配合"
+    ],
+    tags: [
+      "已实现（硬件能力）",
+      "后续建议（状态展示）"
+    ],
+    notes: "这个目标最后落到一台现成的手持设备上：AI Passport。\n它的核心是 ESP32-C3 微控制器。对本项目来说，最关键的不是它原来是什么产品，而是固件可以重写。因此，音频怎样采集、按键怎样处理、数据怎样无线发送，都可以由项目自己定义。我们不是在给原产品增加一个遥控功能，而是在既有硬件上重新安排输入职责。\n它已经有麦克风，具备近嘴拾音的物理条件；有 UP、DOWN、OK 三个按键，可以承载开停和确认；有电池，可以脱离线缆拿在手里；也有屏幕，具备显示状态的硬件能力。不过，当前固件还没有把未配对、配对中、离线和已连接这些状态显示出来，这是后面要改进的地方。\n它还具备蓝牙和 Wi-Fi 能力。但有无线能力，不等于已经有输入链路。就像前端调用接口之前，双方得先约定数据格式一样，音频和按键怎样编码、发送、校验和接收，都需要实现；电脑最终需要的标准音频与键盘输入，也需要有人完成转换。\n第一版方案，就是先用桌面软件把这些缺口补起来。",
+    hint: "举起实物，依次指向麦克风、三键和屏幕。只介绍理解两版架构所需的硬件能力，不做嵌入式入门课。"
+  },
+  {
+    chapter: "第一版方案",
+    title: "第一版：桌面桥接 App 拼通完整输入流程",
+    core: "先复用 BLE 与桌面软件，快速验证无线拾音和按键控制。",
+    duration: "3:00",
+    points: [
+      "AI Passport 经 BLE 连接桌面桥接 App",
+      "音频写入虚拟声卡，供语音输入软件使用",
+      "按键通过软件注入触发控制",
+      "先确认完整流程，再决定是否调整架构"
+    ],
+    tags: [
+      "已实现",
+      "已验证（完整输入流程）"
+    ],
+    notes: "第一版的目标很朴素：用最快的方式，验证“无线近嘴拾音加物理按键控制”到底是不是一个完整可用的输入流程。\n手持端直接通过 BLE，也就是低功耗蓝牙，连接电脑。这里要区分一个概念：电脑并不会因为连接了 BLE，就自动把它当成标准蓝牙麦克风。音频和按键仍然通过自定义通道，先进入桌面桥接 App。\n桥接 App 收到音频后，把它写入虚拟声卡。OpenLess 等语音输入软件再从这个虚拟输入设备里读取声音。按键则走另一条路：桥接 App 收到按键数据后，通过软件注入合成键盘事件，去触发开停或者当前焦点里的操作。\n当时这样做的合理性，在于尽量复用 AI Passport 已有的 BLE 能力和桌面软件能力，把未知量压缩到“这条输入流程是否值得做”。先跑通无线拾音，再跑通物理按键，最后把两者合起来。第一版确实完成了这个目标，也形成了配合 OpenLess 输入文字的实际使用方式。\n所以，第二版并不是因为第一版完全不能用，而是因为跑通以后，日常使用成本变得清楚了。",
+    hint: "沿架构图讲清“自定义 BLE → 桌面桥接 → 虚拟声卡 / 软件注入”，最后强调先验证流程的合理性。"
+  },
+  {
+    chapter: "架构转折",
+    title: "架构转向：把桌面依赖转移到接收器与固件",
+    core: "不再依赖虚拟声卡、桥接常驻和软件按键注入。",
+    duration: "3:00",
+    points: [
+      "除语音软件外，还要安装虚拟声卡并保持桥接运行",
+      "桥接与按键注入带来额外授权成本",
+      "合成事件可能被接收方拒绝，微信输入法已实测出现",
+      "新增 S3 承担转换，上层语音软件保持不变"
+    ],
+    tags: [
+      "设计取舍"
+    ],
+    notes: "第一版跑通以后，真正影响日常使用的，是输入链路之外多出来的桌面依赖。\n除了语音输入软件本身，还要安装虚拟声卡；桌面桥接 App 必须保持运行；桥接和按键注入还涉及相应授权。原本只是想说一段话，却要先确认这一串软件都在正确的状态。\n兼容性也没有因为流程跑通而结束。软件注入产生的是合成事件，有些软件或输入法并不接受。第一版已经实测到微信输入法存在这个问题。这意味着每增加一个接收方，都可能要重新确认一次合成事件是否被接受。\n这里不是要给 BLE 下一个“不适合音频”的笼统结论。问题更具体：第一版把音频和按键变成系统输入的责任，放在了虚拟声卡、常驻桥接和软件注入上，因此安装、授权和接收方兼容成本也留在了桌面。\n第二版的核心取舍，就是把这部分责任转移到接收器和固件内部，让上层语音软件继续面对标准输入设备，而不是面对一个项目专用的桥接进程。",
+    hint: "先讲三类桌面成本，再讲复杂度迁移。微信输入法只作为已实测的具体兼容案例，不外推为所有软件的问题。"
+  },
+  {
+    chapter: "第二版方案",
+    title: "第二版：无线接收与标准 USB 输入在 S3 汇合",
+    core: "正常输入不再依赖桌面桥接，上层软件无需改变。",
+    duration: "3:00",
+    points: [
+      "C3 经 ESP-NOW 直连 S3，不经过路由器",
+      "S3 解码缓冲音频，通过 UAC 麦克风交给系统",
+      "UP / DOWN / OK 经标准 HID 键盘进入电脑",
+      "配置工具仅按需查看状态、修改映射，不参与转发"
+    ],
+    tags: [
+      "已验证（macOS）",
+      "设计取舍"
+    ],
+    notes: "第二版增加了一块 ESP32-S3 开发板，作为 USB 接收器。它一头接收手持端的数据，另一头通过原生 USB 连接电脑。\n手持端和 S3 之间改用 ESP-NOW。可以把它理解为一种 Wi-Fi 无线直连方式，数据不经过路由器。这样，无线链路和电脑输入链路被拆成了两段：C3 与 S3 之间怎样传输，是无线协议的问题；S3 怎样把数据交给电脑，是 USB 设备的问题。\n在电脑看来，S3 是一个 USB 复合设备，同时提供两个正常输入所需的逻辑接口。一个是 UAC 麦克风，也就是标准 USB 音频输入设备；另一个是标准 HID 键盘，HID 就是人机接口设备。后面还会提到独立配置 HID，但它只服务按需配置，不参与正常输入。\n完整音频链路是：C3 麦克风采集声音，编码后经 ESP-NOW 发给 S3；S3 接收、解码并缓冲，再通过 USB 麦克风持续交给电脑音频系统；OpenLess 按自己的设置，从系统输入设备读取音频。\n按键链路是：UP、DOWN、OK 经无线到达 S3，再由标准 USB 键盘接口发给电脑，用于触发语音软件热键，或者向当前输入框发送 Enter。\n正常输入时，不再需要额外的常驻桥接 App。按需配置工具只用于查看状态和修改按键映射，平时不用打开，也不转发音频或 HID。上层语音软件和文字接收应用都不需要因这次架构变化而改写。",
+    hint: "按“新增 S3 → ESP-NOW → UAC / HID → 音频链路 → 按键链路 → 按需配置”讲，避免展开协议字段和编解码细节。"
+  },
+  {
+    title: "少装一个桥接 App，多做一块接收器",
+    core: "桌面依赖减少，接收器与固件责任增加。",
+    duration: "1:00",
+    points: [
+      "移除：虚拟声卡、桥接常驻与软件注入",
+      "新增：S3 硬件、无线接收与 USB 转换",
+      "不变：上层语音软件与文字接收应用",
+      "收益：上层面对标准接口，而非项目专用桥接"
+    ],
+    tags: [
+      "设计取舍",
+      "已验证（macOS 当前链路）"
+    ],
+    notes: "把两版放在一起，这次架构变化可以概括成一句话：少装一个桥接 App，多做一块接收器。\n移除的是虚拟声卡、桥接常驻和软件按键注入；新增的是 S3 硬件，以及无线接收、解码缓冲和 USB 转换等固件责任。上层语音软件与文字接收应用不变，它们面对的是标准接口，而不是项目专用桌面桥接。\n所以复杂度没有消失，只是换了位置。第二版的价值，是把这些复杂度收进设备内部，减少它向日常使用和上层应用的暴露。",
+    hint: "不再重复两条链路的实现细节，只收束“移除、新增、不变”三组关系。",
+    chapter: "第二版方案"
+  },
+  {
+    chapter: "当前状态、下一步与协作",
+    title: "从可用到好用，还差三组证据",
+    core: "macOS 当前链路已验证；其余问题用实测继续回答。",
+    duration: "4:00",
+    points: [
+      "手持端：补状态显示，分状态测量功耗",
+      "电脑端：验证 Windows / Linux、并发与恢复",
+      "输入效果：同环境对比，观察人工修正"
+    ],
+    tags: [
+      "已验证（macOS）",
+      "待验证"
+    ],
+    notes: "第二版已经跑通，但原型可用，不等于所有问题都有答案。构建通过和主机侧测试，都不能代替真机验证；当前可以明确确认的是，这套输入链路已经在 macOS 真机上验证。接下来要补的，可以归成三组证据。\n第一组是手持端的状态和功耗。现在屏幕没有状态展示，用户难以区分未配对、配对中、离线和已连接；体感掉电较快，也还不能代替功耗数据。下一步先补简洁、低功耗的状态显示，再分别测量广播、已连接空闲和采集中的功耗，找出主要来源，量化链路可用与省电之间的取舍。\n第二组是电脑端兼容性。Windows 和 Linux 仍待实测，需要分别确认免驱枚举、输入设备选择，以及 USB 麦克风、键盘 HID 和配置 HID 的并发。热插拔和休眠恢复也要单独验证，因为正常启动成功，并不能推出拔掉重插或电脑睡醒以后仍然正常。最终要形成的是明确的系统版本、可用场景和兼容问题记录，而不是一句“标准 USB 所以跨平台”。\n第三组是实际输入效果。近嘴拾音是否真的减少人工修正，需要固定 Agent 或文档任务、口语样本和噪声条件，对比电脑内置麦、有线麦和 MicClicker，同时观察语气词、中途改口和专业词。只有完成同环境基线比较，才能讨论实际收益，试用反馈也可以继续用于调整按键和语音交互。\n这三组证据有一个共同点：都可以拆成有复现步骤、有验收标准的问题，也都是后续协作的具体入口。",
+    hint: "先用约 30 秒交代证据边界，再按手持端、电脑端、输入效果三组讲。PPT 不展示测试矩阵，详细条件留在讲稿。"
+  },
+  {
+    chapter: "总结与邀请",
+    title: "给 Agent 多一种输入选择",
+    core: "从自然口述到按键提交，也欢迎把这个入口继续做好。",
+    duration: "2:00",
+    points: [
+      "自然口述 → 可编辑指令 → 按 OK 提交",
+      "上层识别、整理与文字接收应用可以替换",
+      "标准 USB 承载输入，复杂度收进设备内部",
+      "从一个可验收的 issue 开始参与改进"
+    ],
+    tags: [
+      "设计取舍",
+      "后续建议"
+    ],
+    notes: "刚才这三组方向，都不要求参与者先成为嵌入式专家。可以从一个具体 issue 开始，把复现步骤和验收标准写清楚，再持续贡献代码、测试、文档或实验数据；可以解决一个小问题，也可以长期负责状态显示、主机侧测试、跨平台验证或配置工具等子方向。\n最后回到开场的那一次输入。这个项目串起来的，是“自然口述需求，软件整理为可编辑指令，再按 OK 确认提交”。它带来的改变，不是让 Agent 更聪明，而是让需求进入 Agent 的过程多一种选择：麦克风可以靠近嘴，开停和确认可以留在手里，文字在提交前仍然可以修改，Agent 后面怎样执行仍由电脑软件负责。\n它也不绑定某个语音识别或文字接收应用。底层提供的是可复用的音频和按键入口，上层可以根据软件支持情况替换；文字可以进入 DSH desktop，也可以进入文档和编辑器。\n从第一版到第二版，真正做的工程取舍，是用标准 USB 替代桌面桥接，把复杂度收进接收器与固件。接下来希望继续把状态、功耗、跨平台和实际输入效果验证清楚。欢迎大家试用、提出问题，或者从一个可复现、可验收的小问题开始参与。",
+    hint: "先用约 30 秒发出具体协作邀请，再用开场三步流程收束；不重复三组下一步的细节。"
+  },
+  {
+    duration: "5:00",
+    notes: "我的分享就到这里，接下来留五分钟给大家提问。\n可以聊使用成本、复刻条件、当前原型是否适合试用，也可以继续讨论两版架构和验证方式。涉及 Windows、Linux、热插拔、休眠恢复、功耗续航和拾音收益时，我会按当前证据回答，不把待验证事项包装成稳定产品承诺。\n谢谢大家，欢迎会后继续交流。",
+    hint: "按问题分别说明已验证与待验证边界；硬件资料只讲能够公开确认的部分。",
+    chapter: "Q&A",
+    title: "Q&A：从原型边界聊到复刻与协作",
+    core: "如实讨论已验证能力与未知项。",
+    points: [
+      "使用成本与复刻条件",
+      "当前原型是否适合试用",
+      "已验证平台与待验证边界",
+      "硬件资料与协作方式"
+    ],
+    tags: [
+      "已验证／待验证（按问题分别说明）"
+    ]
+  }
+];
+
+const E=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const node=(t,c='')=>`<div class="node ${c}">${E(t)}</div>`;
+const arrow=()=>'<div class="arrow"></div>';
+const flow=(a,c='')=>`<div class="flow ${c}">${a.map((x,i)=>(i?arrow():'')+(Array.isArray(x)?node(x[0],x[1]):node(x))).join('')}</div>`;
+const passportArt=(annotated=false)=>annotated?`<svg class="product-render" viewBox="0 0 980 500" role="img" aria-label="AI Passport 外观与功能线框图"><g class="anim" style="--d:0"><rect x="345" y="28" width="252" height="438" rx="34" class="product-body"/><rect x="356" y="39" width="230" height="416" rx="26" class="product-inner"/><path d="M376 58 H426 Q438 58 448 69 L463 86 Q471 95 484 95 H527 Q540 95 548 86 L563 69 Q573 58 585 58" class="product-inner"/><rect x="457" y="43" width="70" height="25" rx="12" fill="var(--paper)" stroke="var(--blue)" stroke-width="3"/><rect x="383" y="111" width="166" height="228" rx="16" class="product-screen"/><path d="M402 139 H522 M402 154 H493 M402 293 H517 M402 308 H478" class="product-screen-line"/><circle cx="564" cy="188" r="6" class="product-mic"/><rect x="331" y="138" width="17" height="50" rx="7" class="product-key"/><rect x="331" y="292" width="17" height="50" rx="7" class="product-key"/><rect x="594" y="126" width="18" height="54" rx="8" class="product-key"/><rect x="594" y="204" width="18" height="54" rx="8" class="product-key"/><rect x="594" y="282" width="18" height="54" rx="8" class="product-key"/><path d="M526 366 l17 -17 M534 378 l23 -23 M542 391 l30 -30 M550 404 l35 -35 M561 414 l29 -29 M574 419 l18 -18" class="product-grille"/><g transform="translate(378 420)"><rect width="24" height="24" rx="6" fill="none" stroke="var(--blue)" stroke-width="2"/><circle cx="8" cy="12" r="2.3" class="product-mic"/><circle cx="16" cy="12" r="2.3" class="product-mic"/><text x="34" y="17" class="product-small">The Open Wearable AI Passport</text></g></g><g class="anim" style="--d:1"><path d="M612 153 H722" class="product-leader"/><circle cx="612" cy="153" r="5" class="product-dot"/><text x="740" y="148" class="product-label">UP</text><text x="740" y="171" class="product-small">语音开 / 停</text><path d="M612 231 H722" class="product-leader"/><circle cx="612" cy="231" r="5" class="product-dot"/><text x="740" y="226" class="product-label">DOWN</text><text x="740" y="249" class="product-small">语音开 / 停</text><path d="M612 309 H722" class="product-leader"/><circle cx="612" cy="309" r="5" class="product-dot"/><text x="740" y="304" class="product-label">OK</text><text x="740" y="327" class="product-small">Confirm / Enter</text><path d="M564 188 C664 188 671 91 722 91" class="product-leader"/><circle cx="564" cy="188" r="5" class="product-dot"/><text x="740" y="86" class="product-label">麦克风</text><text x="740" y="109" class="product-small">近嘴音频采集</text><path d="M331 317 H226" class="product-leader"/><circle cx="331" cy="317" r="5" class="product-dot"/><text x="207" y="311" text-anchor="end" class="product-label">USB-C</text><text x="207" y="334" text-anchor="end" class="product-small">充电 / 调试</text><path d="M383 225 H226" class="product-leader"/><circle cx="383" cy="225" r="5" class="product-dot"/><text x="207" y="219" text-anchor="end" class="product-label">显示屏</text><text x="207" y="242" text-anchor="end" class="product-small">状态反馈</text><path d="M345 163 H226" class="product-leader"/><circle cx="345" cy="163" r="5" class="product-dot"/><text x="207" y="169" text-anchor="end" class="product-label">电源</text><text x="470" y="493" text-anchor="middle" class="product-note">依据包装盒外形修正按键位置 · 功能示意，非尺寸工程图</text></g></svg>`:`<svg class="product-render" viewBox="0 0 620 430" role="img" aria-label="AI Passport 正面功能线框图"><g class="anim" style="--d:0"><rect x="103" y="38" width="177" height="355" rx="24" class="product-body"/><rect x="113" y="48" width="157" height="335" rx="17" class="product-inner"/><path d="M126 66 H159 Q167 66 174 74 L184 86 Q190 93 200 93 H232 Q242 93 248 86 L258 74 Q265 66 273 66" class="product-inner"/><rect x="177" y="51" width="46" height="17" rx="8" fill="var(--paper)" stroke="var(--blue)" stroke-width="2.5"/><rect x="126" y="98" width="130" height="186" rx="12" class="product-screen"/><rect x="140" y="116" width="102" height="12" rx="2" fill="#F6F2EA" opacity=".82"/><path d="M140 246 H221 M140 257 H205 M140 268 H188" class="product-screen-line"/><circle cx="260" cy="166" r="5" class="product-mic"/><rect x="82" y="150" width="16" height="36" rx="7" class="product-key"/><rect x="82" y="267" width="16" height="36" rx="7" class="product-key"/><rect x="287" y="123" width="18" height="38" rx="8" class="product-key"/><rect x="287" y="183" width="18" height="38" rx="8" class="product-key"/><rect x="287" y="243" width="18" height="38" rx="8" class="product-key"/><path d="M226 304 l10 -10 M232 315 l16 -16 M238 327 l22 -22 M245 339 l26 -26 M254 348 l20 -20" class="product-grille"/><text x="430" y="322" class="product-label">核心：ESP32-C3</text><path d="M280 308 H414" class="product-leader"/><circle cx="260" cy="166" r="5" class="product-dot"/><path d="M260 166 H414" class="product-leader"/><text x="430" y="172" class="product-small">麦克风</text><text x="46" y="174" class="product-small">电源</text><text x="315" y="149" class="product-label">UP</text><text x="315" y="209" class="product-label">DOWN</text><text x="315" y="269" class="product-label">OK</text><path d="M256 110 H414" class="product-leader"/><text x="430" y="116" class="product-label">显示屏</text><path d="M305 142 H414" class="product-leader"/><text x="430" y="148" class="product-label">右侧纵向三键</text><text x="104" y="420" class="product-note">外观依据包装盒修正 · 设备为功能示意</text></g></svg>`;
+const device=(receiver=false)=>receiver?`<svg class="hardware-svg" viewBox="0 0 650 420" role="img" aria-label="AI Passport 与 S3 USB 接收器线稿"><g class="anim" style="--d:0"><rect x="55" y="40" width="185" height="335" rx="28" class="hw"/><rect x="82" y="80" width="131" height="94" rx="8" class="screen"/><circle cx="147" cy="208" r="15" class="mic"/><rect x="90" y="250" width="48" height="35" rx="7" class="key"/><rect x="157" y="250" width="48" height="35" rx="7" class="key"/><rect x="112" y="310" width="70" height="38" rx="7" class="key"/><text x="114" y="273">UP</text><text x="167" y="273">DOWN</text><text x="132" y="335">OK</text><text x="80" y="28" class="svg-label">AI Passport · C3</text></g><g class="anim" style="--d:1"><path d="M258 175 C320 110 360 110 420 175" class="radio"/><path d="M270 200 C325 150 355 150 410 200" class="radio"/><text x="290" y="96" class="svg-small">ESP-NOW 无线直连</text><text x="270" y="122" class="svg-tiny">Wi-Fi 无线直连，不经过路由器</text></g><g class="anim" style="--d:2"><rect x="430" y="145" width="150" height="120" rx="14" class="hw receiver"/><rect x="580" y="180" width="42" height="50" rx="5" class="usb"/><circle cx="465" cy="205" r="8" class="mic"/><text x="452" y="190" class="svg-label">ESP32-S3</text><text x="452" y="235" class="svg-small">无线接收 + USB 转换</text></g></svg>`:passportArt(false);
+const arch=v=>{const one=v===1,w=one?'BLE':'ESP-NOW',b=one?'桌面桥接 App':'S3 USB 接收器',tm=one?'虚拟声卡':'UAC 麦克风',bm=one?'软件按键注入':'HID 键盘',note=one?'不是标准蓝牙麦克风':'Wi-Fi 无线直连，不经过路由器',bc=one?'bridge':'project',status=one?'完整输入流程已实现':'macOS 已验证';return `<svg class="arch-svg" viewBox="0 0 1320 490" role="img" aria-label="第${v}版上下双通路架构图"><defs><marker id="ah${v}" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0,0 L9,3 L0,6 Z" class="arrowhead"/></marker></defs><g class="anim" style="--d:0"><rect x="25" y="145" width="210" height="175" rx="14" class="box project"/><text x="130" y="207" text-anchor="middle" class="box-title">AI Passport</text><text x="130" y="242" text-anchor="middle" class="box-sub">音频 + 按键</text><text x="130" y="278" text-anchor="middle" class="box-tag">项目提供</text></g><g class="anim" style="--d:1"><path d="M235 232 H330" class="path" marker-end="url(#ah${v})"/><text x="282" y="210" text-anchor="middle" class="path-label">${w}</text><text x="282" y="273" text-anchor="middle" class="path-note">${note}</text></g><g class="anim" style="--d:2"><rect x="340" y="145" width="220" height="175" rx="14" class="box ${bc}"/><text x="450" y="207" text-anchor="middle" class="box-title">${b}</text><text x="450" y="246" text-anchor="middle" class="box-sub">接收与转换</text></g><text x="590" y="75" class="lane-label">音频通路</text><g class="anim" style="--d:3"><path d="M560 185 H640" class="path" marker-end="url(#ah${v})"/><rect x="650" y="112" width="185" height="100" rx="12" class="box ${one?'bridge':'project'}"/><text x="742" y="171" text-anchor="middle" class="box-title small">${tm}</text><path d="M835 162 H915" class="path" marker-end="url(#ah${v})"/><rect x="925" y="112" width="175" height="100" rx="12" class="box software"/><text x="1012" y="153" text-anchor="middle" class="box-title small">语音输入软件</text><text x="1012" y="182" text-anchor="middle" class="box-sub">识别 / 整理</text><path d="M1100 162 H1160" class="path" marker-end="url(#ah${v})"/></g><text x="590" y="390" class="lane-label">按键通路</text><g class="anim" style="--d:4"><path d="M560 280 H640" class="path" marker-end="url(#ah${v})"/><rect x="650" y="262" width="185" height="100" rx="12" class="box ${one?'bridge':'project'}"/><text x="742" y="321" text-anchor="middle" class="box-title small">${bm}</text><path d="M835 312 H915" class="path" marker-end="url(#ah${v})"/><rect x="925" y="262" width="175" height="100" rx="12" class="box software"/><text x="1012" y="303" text-anchor="middle" class="box-title small">热键 / Enter</text><text x="1012" y="333" text-anchor="middle" class="box-sub">系统输入</text><path d="M1100 312 H1160" class="path" marker-end="url(#ah${v})"/></g><g class="anim" style="--d:5"><rect x="1170" y="187" width="125" height="100" rx="12" class="box software"/><text x="1232" y="225" text-anchor="middle" class="box-title small">当前焦点</text><text x="1232" y="254" text-anchor="middle" class="box-sub">输入框</text><rect x="1090" y="415" width="205" height="45" rx="22" class="verified-pill"/><text x="1192" y="444" text-anchor="middle" class="verified-text">${status}</text></g></svg>`};
+const matrix=(rows,heads)=>'<div class="matrix"><div class="mrow head">'+heads.map(x=>`<div>${x}</div>`).join('')+'</div>'+rows.map(r=>'<div class="mrow">'+r.map(x=>`<div>${x}</div>`).join('')+'</div>').join('')+'</div>';
+const sourceSlides=[1,2,3,6,7,10,14,15,9,28,13,27];
+function visual(n){switch(n){
+case 28:return '<div class="next-evidence"><span class="ok">已验证：macOS 当前输入链路</span><span>构建 / 主机测试 ≠ 真机验证</span></div><div class="next-grid"><div class="next-card"><b>手持端</b><span>状态显示尚未实现</span><span>体感掉电快，缺少功耗数据</span><small>补状态显示 · 分状态测功耗</small></div><div class="next-card"><b>电脑端</b><span>Windows / Linux 待实测</span><span>并发、热插拔、休眠恢复待验证</span><small>形成系统与兼容问题记录</small></div><div class="next-card"><b>输入效果</b><span>近嘴拾音收益缺少基线</span><span>识别改善不能由距离直接推定</span><small>同环境对比 · 观察人工修正</small></div></div><div class="boundary">未验证不等于不可用；把未知变成可复现的证据</div>';
+
+case 1:return `<div class="cover-mark">${device()}<div class="cover-line"></div><div class="input-mini">无线物理入口<span class="cursor"></span></div></div>`;
+case 2:return `<div class="qa"><div class="qmark">LIVE<br>DEMO</div><div class="qa-topics"><span>真实 MicClicker 设备</span><span>OpenLess 听写与整理</span><span>DSH desktop 输入框</span></div><div class="boundary strong">只演示输入，不等待 Agent 执行结果</div></div>`;
+case 3:return `<div class="dual"><div><span class="lane">音频：由语音软件识别与整理</span>${flow([["MicClicker 麦克风","project"],["ASR：声音 → 文字","software"],["可选整理","software"],["当前焦点输入框","software"]],"compact")}</div><div><span class="lane">按键：开停与确认留在手持设备</span>${flow([["UP / DOWN","project"],["语音软件全局热键","software"],["开始 / 结束录音","software"]])}<div style="height:18px"></div>${flow([["OK","project"],["Enter","software"],["当前焦点：发送或换行","software"]])}</div></div><div class="boundary">设备只提供输入，不负责“听懂”；不控制任意后台应用</div>`;
+case 4:return `<div class="dual"><div><span class="lane">录音控制</span>${flow([['UP / DOWN','project'],['语音输入软件全局热键','software'],['开始 / 结束录音','software']])}</div><div><span class="lane">确认</span>${flow([['OK','project'],['Enter','software'],['当前焦点输入框','software']])}<div class="fork"><span>发送</span><span>换行</span><em>由目标软件决定</em></div></div></div><div class="boundary">控制当前焦点，不是任意后台应用</div>`;
+case 5:return '<div class="scenario-grid"><div class="scenario"><div class="distance long">电脑内置麦</div><p>距离较远 · 环境声</p></div><div class="scenario"><div class="distance cable">有线手持麦</div><p>近嘴 · 线缆限制</p></div><div class="scenario project"><div class="distance wireless">无线手持麦</div><p>近嘴条件 · 项目尝试</p><div class="pending">待验证：识别是否改善<br>需同环境对比</div></div></div>';
+case 6:return '<div class="precondition">前置条件：输入设备已选择 + 当前输入框已聚焦</div><div class="split-resp"><div class="respons project"><b>手持设备</b><span>近嘴拾音</span><span>开麦 / 停麦</span><span>确认</span></div><div class="two-arrows"><i>音频 →</i><i>按键 →</i></div><div class="respons software"><b>电脑软件</b><span>ASR</span><span>可选整理</span><span>文字插入</span></div></div><div class="boundary">不控制任意后台应用</div>';
+case 7:return `<div class="device-callout-layout">${passportArt(true)}</div>`;
+case 8:return arch(2)+'<div class="config-branch"><span>按需配置工具</span><b>↔ 配置 HID ↔</b><span>S3</span><em>状态查看 · 按键映射修改 · 不参与正常输入</em></div>';
+case 9:return matrix([["桌面依赖","虚拟声卡、桥接常驻","正常输入无需桥接"],["按键方式","软件合成事件","标准 HID 键盘"],["实现责任","桌面转发","S3 无线接收与 USB 转换"],["上层软件","语音软件 + 当前焦点应用","保持不变"]],["对照维度","第一版","第二版"])+'<div class="boundary strong">复杂度转移，而非消失</div>';
+case 10:return arch(1);
+case 11:return `<div class="sequence">${['复用 BLE 与桌面软件','验证无线近嘴拾音','验证物理按键控制','确认完整输入流程','再决定是否换架构'].map((t,i)=>`<div class="seq anim" style="--d:${i}"><b>${String(i+1).padStart(2,'0')}</b><span>${t}</span></div>`).join('')}</div>`;
+case 12:return '<div class="dependency-stack"><div class="base">语音输入软件</div><div class="dep anim" style="--d:1">虚拟声卡安装</div><div class="dep anim" style="--d:2">桌面桥接 App 常驻</div><div class="dep anim" style="--d:3">桥接与按键注入授权</div></div><div class="boundary">输入流程多出三层桌面依赖</div>';
+case 13:return `<div class="final-loop">${["自然口述需求","整理为可编辑指令","按 OK 确认提交"].map((t,i)=>`<div class="final-step anim" style="--d:${i}"><b>${String(i+1).padStart(2,"0")}</b><span>${t}</span></div>`).join("")}<div class="final-invite">从一个有复现步骤与验收标准的 issue 开始<br>代码 · 测试 · 文档 · 数据，都欢迎参与</div></div>`;
+case 14:return '<div class="migration"><div class="desktop-load"><b>桌面侧减少</b><span>虚拟声卡</span><span>桥接常驻</span><span>软件按键注入</span></div><div class="move-arrow">复杂度迁移 →</div><div class="firmware-load"><b>接收器与固件增加</b><span>S3 接收器</span><span>无线接收</span><span>USB 转换</span></div></div><div class="upper-stays">上层语音软件保持不变</div>';
+case 15:return arch(2);
+case 16:return '<div class="composite"><div class="usb-body project"><b>ESP32-S3</b><span>USB 复合设备</span></div><div class="interfaces"><div><b>UAC</b><span>标准麦克风音频</span></div><div><b>HID</b><span>标准键盘事件</span></div><div class="config"><b>配置 HID</b><span>按需配置</span></div></div><div class="verified-banner">macOS 已验证 · 其他平台待验证</div></div>';
+case 17:return `<div class="audio-lanes"><div class="zone project">手持端${flow(['C3 麦克风采集','编码'])}</div><div class="wireless-link">ESP-NOW →</div><div class="zone project">S3 接收器${flow(['接收','解码','缓冲'])}<div class="buffer"><i></i><i></i><i></i><i></i></div></div><div class="zone software">电脑${flow(['UAC 麦克风','系统默认输入','OpenLess'])}</div></div><div class="boundary">缓冲：衔接无线到达与 USB 输出节奏</div>`;
+case 18:return `<div class="key-main">${flow([['UP / DOWN / OK','project'],['AI Passport','project'],['ESP-NOW','project'],['S3','project'],['HID 键盘','project'],['热键或 Enter','software'],['当前焦点 / 语音软件','software']],'compact')}</div><div class="config-branch"><span>按需配置工具</span><b>↔ 配置 HID ↔</b><span>S3</span><em>状态查看 · 按键映射修改 · 平时无需打开</em></div>`;
+case 19:return matrix([['安装','<span class="v1">虚拟声卡、桥接 App</span>','<span class="v2">正常输入无桥接安装</span>'],['常驻进程','<span class="v1">桥接 App 常驻</span>','<span class="v2">正常输入无桥接常驻</span>'],['授权','<span class="v1">桥接与注入授权</span>','<span class="v2">不依赖这两类授权</span>'],['兼容性','<span class="v1">合成事件受接收方影响</span>','<span class="pending-inline">标准 USB；跨平台待验证</span>'],['协议实现','<span class="v1">BLE 自定义通道与桌面转发</span>','<span class="v2">ESP-NOW 与 USB 转换</span>'],['固件复杂度','<span class="v1">手持端配合桌面链路</span>','<span class="v2">更多转换责任进入固件</span>']],['对照维度','第一版 · 桌面桥接','第二版 · USB 接收器'])+'<div class="boundary strong">复杂度转移，而非消失</div>';
+case 20:return matrix([['构建','工程能够完成构建','功能已在真机可用'],['主机','被测逻辑符合测试用例','无线与 USB 全链路通过'],['真机 · macOS','当前输入链路已在 macOS 验证','其他平台或识别收益已成立']],['证据','可以说明','不能说明'])+'<div class="pending footer-note">未验证不等于已确认不可用</div>';
+case 21:return `<div class="status-next"><div class="status-row">${['未配对','配对中','已连接','离线'].map(x=>`<div><b>?</b><span>${x}</span></div>`).join('')}</div><p>用户难以从屏幕区分</p><div class="power-path">${flow(['广播','已连接空闲','采集中'])}<div class="empty-data">待测</div></div></div>`;
+case 22:return matrix([['当前基本输入链路','<span class="ok">已验证</span>','<span class="pending-inline">待验证</span>','<span class="pending-inline">待验证</span>'],['免驱枚举与设备选择','已有验证基础','<span class="pending-inline">待验证</span>','<span class="pending-inline">待验证</span>'],['UAC / 键盘 HID / 配置 HID 并发','已有验证基础','<span class="pending-inline">待验证</span>','<span class="pending-inline">待验证</span>'],['热插拔','<span class="pending-inline">待验证</span>','<span class="pending-inline">待验证</span>','<span class="pending-inline">待验证</span>'],['休眠恢复','<span class="pending-inline">待验证</span>','<span class="pending-inline">待验证</span>','<span class="pending-inline">待验证</span>']],['验证项目','macOS','Windows','Linux'])+'<div class="boundary">未验证不等于确认不可用</div>';
+case 23:return '<div class="experiment"><div class="conditions"><b>固定条件</b><span>任务</span><span>口语样本</span><span>噪声条件</span></div><div class="compare"><div>电脑内置麦</div><div>有线麦</div><div class="project">MicClicker</div></div><div class="observe"><b>观察</b><span>改口</span><span>语气词</span><span>专业词</span><span>人工修正</span></div></div><div class="pending footer-note">待验证：不预设提升数值</div>';
+case 24:return `<div class="contribute">${['选择一个具体 issue','写清复现步骤与验收标准','贡献代码 / 测试 / 文档 / 数据','也可长期负责一个子方向'].map((t,i)=>`<div class="contrib anim" style="--d:${i}"><b>${String(i+1).padStart(2,'0')}</b><span>${t}</span></div>`).join('')}</div>`;
+case 25:return '<div class="reusable"><div class="entry project"><b>可复用物理入口</b><span>音频</span><span>按键</span></div><div class="swap">上层可替换 →</div><div class="apps"><span>识别</span><span>整理</span><span>插入</span><span>Agent 应用</span></div></div><div class="boundary strong">标准 USB 替代桌面桥接 · 复杂度转移，而非消失</div>';
+case 26:return `<div class="final-loop">${['自然口述需求','整理为可编辑指令','按 OK 确认提交'].map((t,i)=>`<div class="final-step anim" style="--d:${i}"><b>${String(i+1).padStart(2,'0')}</b><span>${t}</span></div>`).join('')}<div class="final-invite">欢迎试用、提问与参与改进</div></div>`;
+case 27:return '<div class="qa"><div class="qmark">Q&A</div><div class="qa-topics"><span>使用成本与复刻条件</span><span>当前原型是否适合试用</span><span>已验证平台与待验证边界</span><span>硬件资料与协作方式</span></div><div class="pending qa-boundary">未验证不等于不可用；按问题分别说明边界</div></div>';
+}}
+const tagClass=t=>t.includes('已验证')?'verified':t.includes('待验证')||t.includes('后续')?'pending':t.includes('已实现')?'implemented':'choice';
+const visualFirst=new Set([2,3,5,6,7,8,9,10,11,12]);
+document.getElementById('deck').innerHTML=pages.map((p,i)=>{const n=i+1,layout=n===1?'cover':visualFirst.has(n)?'visual-first':'split';return `<section class="slide slide-${n} ${layout}" data-slide="${n}" aria-label="第 ${n} 页：${E(p.title)}" aria-hidden="true"><div class="grid-lines" aria-hidden="true"></div><header><div class="eyebrow"><span>${E(p.chapter)}</span><i>${String(n).padStart(2,'0')} / ${pages.length}</i></div><h1>${E(p.title)}</h1><p class="thesis">${E(p.core)}</p><div class="badges">${p.tags.map(t=>`<span class="badge ${tagClass(t)}">${E(t)}</span>`).join('')}</div></header><div class="slide-content"><div class="points"><ul>${p.points.map(x=>`<li>${E(x)}</li>`).join('')}</ul></div><div class="visual">${visual(sourceSlides[n-1])}</div></div><div class="page-no">${String(n).padStart(2,'0')}</div><aside class="speaker-data" hidden><div class="speaker-duration">预计时长：${E(p.duration)}</div><div class="speaker-script">${E(p.notes)}</div><div class="speaker-hints">${E(p.hint)}</div></aside></section>`}).join('');
+(()=>{'use strict';const slides=[...document.querySelectorAll('section.slide')],total=slides.length,deck=document.getElementById('deck'),counter=document.getElementById('counter'),notes=document.getElementById('notes');let index=0;const clamp=n=>Math.max(0,Math.min(total-1,n));const fromHash=()=>{const n=parseInt(location.hash.slice(1),10);return Number.isFinite(n)?clamp(n-1):0};function replay(){const s=slides[index];s.classList.remove('play');void s.offsetWidth;s.classList.add('play')}function render(n,push=true){index=clamp(n);slides.forEach((s,i)=>{const active=i===index;s.classList.toggle('active',active);s.setAttribute('aria-hidden',String(!active))});counter.textContent=String(index+1).padStart(2,'0')+' / '+String(total).padStart(2,'0');document.title=slides[index].querySelector('h1').textContent+' · MicClicker';if(push&&location.hash!=='#'+(index+1))history.replaceState(null,'','#'+(index+1));const data=slides[index].querySelector('.speaker-data');notesTitle.textContent='第 '+(index+1)+' 页 · 演讲者备注';notesDuration.textContent=data.querySelector('.speaker-duration').textContent;notesScript.textContent=data.querySelector('.speaker-script').textContent;notesHints.textContent=data.querySelector('.speaker-hints').textContent;replay()}function scale(){if(matchMedia('print').matches)return;deck.style.transform=`scale(${Math.min(innerWidth/1600,innerHeight/900)})`}const go=d=>render(index+d);prev.onclick=()=>go(-1);next.onclick=()=>go(1);addEventListener('resize',scale);addEventListener('hashchange',()=>render(fromHash(),false));addEventListener('keydown',e=>{if(e.altKey||e.ctrlKey||e.metaKey)return;const k=e.key;if(['ArrowRight','PageDown',' '].includes(k)){e.preventDefault();go(1)}else if(['ArrowLeft','PageUp'].includes(k)){e.preventDefault();go(-1)}else if(k==='Home'){e.preventDefault();render(0)}else if(k==='End'){e.preventDefault();render(total-1)}else if(k.toLowerCase()==='f'){e.preventDefault();document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen?.()}else if(k.toLowerCase()==='n'){e.preventDefault();notes.classList.toggle('open')}else if(k.toLowerCase()==='p'){e.preventDefault();print()}else if(k.toLowerCase()==='r'){e.preventDefault();replay()}});if(total!==12)console.error('Expected 12 slides, got',total);render(fromHash(),false);scale()})();
+</script>
+</body>
+</html>
